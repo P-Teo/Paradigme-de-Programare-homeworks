@@ -1,0 +1,28 @@
+@startuml
+class Birth {
+    - year: Int
+    - month: Int
+    - day: Int
+}
+
+class Contact {
+    - name: String
+    - phone: String
+    - birthDate: Birth
+}
+
+class Agenda {
+    - contacts: List<Contact>
+    + addContact(c: Contact)
+    + removeContact(name: String)
+    + cautare(name: String): Contact?
+    + cautare(phone: String): Contact?
+    + actualizare(name: String, newPhone: String)
+}
+
+Birth "1" <-- "*" Contact
+Contact "*" <-- "1" Agenda
+@enduml
+
+
+
